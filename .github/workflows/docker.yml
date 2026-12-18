@@ -15,7 +15,7 @@ jobs:
     - name: Checkout
       id: checkout
       if: github.event_name != 'workflow_dispatch'
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0
         submodules: recursive
@@ -124,7 +124,7 @@ jobs:
     - name: Checkout
       id: checkout
       if: needs.file-check.outputs.run == 'true'
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0
         submodules: recursive
@@ -206,7 +206,7 @@ jobs:
     steps:
     - name: Checkout
       id: checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Generate Tags
       id: tag
       run: "if [ ${{ github.event_name }} = 'workflow_dispatch' ]; then\n  echo \"tags=$(.github/scripts/gen-docker-tags.py ${{ github.event_name }} ${{ github.event.inputs.version }})\" >> \"${GITHUB_OUTPUT}\"\nelse\n  echo \"tags=$(.github/scripts/gen-docker-tags.py ${{ github.event_name }} '')\" >> \"${GITHUB_OUTPUT}\"\nfi\n"
@@ -228,7 +228,7 @@ jobs:
     steps:
     - name: Checkout
       id: checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0
         submodules: recursive
@@ -327,7 +327,7 @@ jobs:
     steps:
     - name: Checkout
       id: checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Download digests
       id: fetch-digests
       uses: actions/download-artifact@v4
@@ -388,7 +388,7 @@ jobs:
     steps:
     - name: Checkout
       id: checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0
         submodules: recursive
@@ -488,7 +488,7 @@ jobs:
     steps:
     - name: Checkout
       id: checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Download digests
       id: fetch-digests
       uses: actions/download-artifact@v4
@@ -550,7 +550,7 @@ jobs:
     steps:
     - name: Checkout
       id: checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0
         submodules: recursive
@@ -650,7 +650,7 @@ jobs:
     steps:
     - name: Checkout
       id: checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Download digests
       id: fetch-digests
       uses: actions/download-artifact@v4
@@ -704,7 +704,7 @@ jobs:
     steps:
     - name: Checkout
       id: checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         submodules: recursive
     - name: Trigger Helmchart PR
