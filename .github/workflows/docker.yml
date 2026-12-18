@@ -139,7 +139,7 @@ jobs:
     - name: Setup QEMU
       id: qemu
       if: matrix.platform != 'linux/i386' && matrix.platform != 'linux/amd64' && needs.file-check.outputs.run == 'true'
-      uses: docker/setup-qemu-action@v3
+      uses: docker/setup-qemu-action@v4
     - name: Setup Buildx
       id: prepare
       if: needs.file-check.outputs.run == 'true'
@@ -248,7 +248,7 @@ jobs:
     - name: Setup QEMU
       id: qemu
       if: matrix.platform != 'linux/i386' && matrix.platform != 'linux/amd64'
-      uses: docker/setup-qemu-action@v3
+      uses: docker/setup-qemu-action@v4
     - name: Setup Buildx
       id: prepare
       uses: docker/setup-buildx-action@v3
@@ -408,7 +408,7 @@ jobs:
     - name: Setup QEMU
       id: qemu
       if: matrix.platform != 'linux/i386' && matrix.platform != 'linux/amd64'
-      uses: docker/setup-qemu-action@v3
+      uses: docker/setup-qemu-action@v4
     - name: Setup Buildx
       id: prepare
       uses: docker/setup-buildx-action@v3
@@ -570,7 +570,7 @@ jobs:
     - name: Setup QEMU
       id: qemu
       if: matrix.platform != 'linux/i386' && matrix.platform != 'linux/amd64'
-      uses: docker/setup-qemu-action@v3
+      uses: docker/setup-qemu-action@v4
     - name: Setup Buildx
       id: prepare
       uses: docker/setup-buildx-action@v3
