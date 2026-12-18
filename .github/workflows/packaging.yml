@@ -14,7 +14,7 @@ jobs:
     steps:
     - name: Checkout
       id: checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0
         submodules: recursive
@@ -85,7 +85,7 @@ jobs:
     steps:
     - name: Checkout
       id: checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Prepare tools
       id: prepare
       run: 'sudo apt-get update || true
@@ -122,7 +122,7 @@ jobs:
     steps:
     - name: Checkout
       id: checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Check Version
       id: check-version
       run: "if [ \"${{ github.event_name }}\" == \"workflow_dispatch\" ]; then\n  case \"${{ github.event.inputs.type }}\" in\n    \"release\")\n      echo \"repo=${REPO_PREFIX}\" >> \"${GITHUB_OUTPUT}\"\n      echo \"version=${{ github.event.inputs.version }}\" >> \"${GITHUB_OUTPUT}\"\n      echo \"retention=365\" >> \"${GITHUB_OUTPUT}\"\n      ;;\n    \"nightly\")\n      echo \"repo=${REPO_PREFIX}-edge\" >> \"${GITHUB_OUTPUT}\"\n      echo \"version=$(tr -d 'v' < packaging/version)\" >> \"${GITHUB_OUTPUT}\"\n      echo \"retention=30\" >> \"${GITHUB_OUTPUT}\"\n      ;;\n    *)\n      echo \"repo=${REPO_PREFIX}-devel\" >> \"${GITHUB_OUTPUT}\"\n      echo \"version=0.${GITHUB_SHA}\" >> \"${GITHUB_OUTPUT}\"\n      echo \"retention=30\" >> \"${GITHUB_OUTPUT}\"\n      ;;\n  esac\nelse\n  echo \"version=$(cut -d'-' -f 1 packaging/version | tr -d 'v')\" >> \"${GITHUB_OUTPUT}\"\n  echo \"retention=0\" >> \"${GITHUB_OUTPUT}\"\nfi\n"
@@ -161,7 +161,7 @@ jobs:
     - name: Checkout
       id: checkout
       if: needs.file-check.outputs.run == 'true'
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         fetch-depth: 0
         submodules: recursive

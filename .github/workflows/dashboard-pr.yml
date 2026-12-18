@@ -8,7 +8,7 @@ jobs:
     steps:
     - name: Checkout
       id: checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Update Files
       id: update
       run: 'src/web/gui/bundle_dashboard_v1.py ${{ github.event.inputs.dashboard_version }}
