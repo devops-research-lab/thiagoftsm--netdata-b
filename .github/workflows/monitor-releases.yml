@@ -16,7 +16,7 @@ jobs:
       id: ow-defaults
       run: "if [ \"${{ github.event_name }}\" == \"workflow_dispatch\" ]; then\n  echo \"RELEASE_CHANNEL=${{ github.event.inputs.channel }}\" >> \"${GITHUB_ENV}\"\nelse\n  echo \"RELEASE_CHANNEL=stable\" >> \"${GITHUB_ENV}\"\nfi\n"
     - name: Init Python environment
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       id: init-python
       with:
         python-version: '3.12'
